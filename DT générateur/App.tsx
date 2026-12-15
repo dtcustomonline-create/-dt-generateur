@@ -1,7 +1,7 @@
 import './index.css';
 import refBgUrl from './assets/539a8dbf8cd2c9c3-Gemini_Generated_Image_1c6zr91c6zr91c6z.jpeg';
 import logoUrl from './assets/963d6e2f381bc426-logo_DT_cr_ation.jpg';
-import rockBgUrl from './assets/c98e8b3d03ee33a28-image_20261214_130850.webp';
+import rockBgUrl from './assets/c9e8b3d03ee3ee3a28-image_20261214_130850.webp';
 import hipHopBgUrl from './assets/fa4843f4c90b59e5-image_20261214_131314.webp';
 import afrobeatBgUrl from './assets/e41deb9b48c482fd-image_20261214_131729.webp';
 import electroBgUrl from './assets/ba6e5c48cc41beea-image_20261214_132112.webp';
