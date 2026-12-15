@@ -1,18 +1,18 @@
 import './index.css';
-import refBgUrl from 'container:///mnt/data/src/assets/539a8dbf8cd2c9c3-Gemini_Generated_Image_1c6zr91c6zr91c6z.jpeg';
-import logoUrl from 'container:///mnt/data/src/assets/963d6e2f381bc426-logo_DT_cr_ation.jpg';
-import rockBgUrl from 'container:///mnt/data/src/assets/c9e8b3d03ee33a28-image_20261214_130850.webp';
-import hipHopBgUrl from 'container:///mnt/data/src/assets/fa4843f4c90b59e5-image_20261214_131314.webp';
-import afrobeatBgUrl from 'container:///mnt/data/src/assets/e41deb9b48c482fd-image_20261214_131729.webp';
-import electroBgUrl from 'container:///mnt/data/src/assets/ba6e5c48cc41beea-image_20261214_132112.webp';
-import classiqueBgUrl from 'container:///mnt/data/src/assets/5bb8fcac258c3790-image_20261214_132323.webp';
-import jazzBgUrl from 'container:///mnt/data/src/assets/ceb11cf4564f5ad5-image_20261214_132542.webp';
-import loveBgUrl from 'container:///mnt/data/src/assets/462cd63a8b317124-image_20261214_132917.webp';
-import gypsyBgUrl from 'container:///mnt/data/src/assets/ee81427d44d60e19-image_20261214_133220.webp';
-import reggaeBgUrl from 'container:///mnt/data/src/assets/6e96e79b16c0e5dc-image_20261214_133523.webp';
+import refBgUrl from './Actifs/539a8dbf8cd2c9c3-Gemini_Generated_Image_1c6zr91c6zr91c6z.jpeg';
+import logoUrl from './Actifs/96d6e2f381bc426-logo_DT_création.jpg';
+import rockBgUrl from './Actifs/c98e8b3d03ee33a28-image_20261214_130850.webp';
+import hipHopBgUrl from './Actifs/fa4843f4c90b59e5-image_20261214_131314.webp';
+import afrobeatBgUrl from './Actifs/e41deb9b48c482fd-image_20261214_131729.webp';
+import electroBgUrl from './Actifs/ba6e5c48cc41beea-image_20261214_132112.webp';
+import classiqueBgUrl from './Actifs/5bb8fcac258c3790-image_20261214_132323.webp';
+import jazzBgUrl from './Actifs/ceb11cf4564f5ad5-image_20261214_132542.webp';
+import loveBgUrl from './Actifs/462cd63a8b317124-image_20261214_132917.webp';
+import gypsyBgUrl from './Actifs/ee81427d44d60e19-image_20261214_133220.webp';
+import reggaeBgUrl from './Actifs/6e96e79b16c0e5dc-image_20261214_133523.webp';
 
-import comptinesBgUrl from 'container:///mnt/data/src/assets/85bc1dbb5d379c57-image_20261214_134128.webp';
-import flamencoBgUrl from 'container:///mnt/data/src/assets/0fa38eb0cf7e8b7c-image_20261214_134442.webp';
+import comptinesBgUrl from './Actifs/85bc1dbb5d379c57-image_20261214_134128.webp';
+import flamencoBgUrl from './Actifs/0fa38eb0cf7e8b7c-image_20261214_134442.webp';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Trash2, Maximize2, X, Save, Upload, AlertTriangle, FileUp, Type, Palette, Sparkles, Image as ImageIcon, Expand, ShoppingBag } from 'lucide-react';
 
