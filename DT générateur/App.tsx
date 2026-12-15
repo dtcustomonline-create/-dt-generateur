@@ -815,7 +815,7 @@ export default function App() {
 
   return (
     <div data-safe-area-inset-root className="relative min-h-[100dvh] w-full overflow-x-clip text-[#E0E0E0]" style={{ boxSizing: 'border-box', paddingTop: 'var(--safe-area-inset-top)' }}>
-      <img src={refBgUrl} alt="" aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover object-center" />
+     
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(5,5,10,.62), rgba(5,5,10,.78) 55%, rgba(5,5,10,.88))' }} />
 
       <canvas ref={canvasRef} width={fw} height={fh} aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
