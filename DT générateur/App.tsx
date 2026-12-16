@@ -801,7 +801,7 @@ export default function App() {
   const isBgContain = settings.backgroundFit === 'CONTAIN';
   const effectiveBgX = settings.bgX; const effectiveBgZoom = isBgContain ? Math.min(100, settings.bgZoom) : Math.max(30, settings.bgZoom);   
   const effectiveBgY = settings.bgY;
-  const bgCoverExtra = settings.backgroundFit === 'COVER' && (settings.bgX !== 0 || settings.bgY !== 0) ? 1.18 : 1;
+  const bgCoverExtra = 1;
   const bgTransform = `scale(${(effectiveBgZoom / 100) * bgCoverExtra}) translate(${(effectiveBgX / 100) * 20}px, ${(effectiveBgY / 100) * 20}px)`;
   const fileVisibleLabel = settings.coverKeepWhole ? 'oui' : 'coupé';
   const bgVisibleLabel = isBgContain ? 'Fichier entier (avec barres)' : 'Plein écran (sans barre)';
