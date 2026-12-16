@@ -13,6 +13,7 @@ export default function Mixer() {
   const [recording, setRecording] = useState(false);
   const [recUrl, setRecUrl] = useState('');
   const [message, setMessage] = useState('Charge un MP3 sur chaque platine pour commencer.');
+  const [loops, setLoops] = useState<Record<DeckId, { beats: number; start: number; end: number }>>({ A: { beats: 0, start: 0, end: 0 }, B: { beats: 0, start: 0, end: 0 } });
   const audioRefs = useRef<Record<DeckId, HTMLAudioElement | null>>({ A: null, B: null });
   const ctxRef = useRef<AudioContext | null>(null);
   
@@ -85,7 +86,7 @@ export default function Mixer() {
   const changeEq = (id: DeckId, index: number, v: number) => { const keys = ['low', 'mid', 'high'] as const; setDeck(id, { [keys[index]]: v }); const eq = eqRef.current[id]; if (eq) eq[index].gain.value = v; };
   const sync = () => { const bpm = decks.A.bpm; const pitch = (bpm / decks.B.baseBpm - 1) * 100; const range = Math.abs(pitch) <= 8 ? 8 : Math.abs(pitch) <= 10 ? 10 : Math.abs(pitch) <= 20 ? 20 : 100; setDeck('B', { bpm, pitch, range }); const el = audioRefs.current.B; if (el) el.playbackRate = bpm / decks.B.baseBpm; setMessage('SYNC : platine B calée sur ' + bpm.toFixed(1) + ' BPM, pitch ' + pitch.toFixed(1) + ' %.'); };   
   const changeBpm = (id: DeckId, delta: number) => { const bpm = Math.max(40, Math.min(300, decks[id].bpm + delta)); const pitch = (bpm / decks[id].baseBpm - 1) * 100; const range = Math.abs(pitch) <= 8 ? 8 : Math.abs(pitch) <= 10 ? 10 : Math.abs(pitch) <= 20 ? 20 : 100; setDeck(id, { bpm, pitch, range }); const el = audioRefs.current[id]; if (el) el.playbackRate = bpm / decks[id].baseBpm; };
-
+  const setLoop = (id: DeckId, beats: number) => { const el = audioRefs.current[id]; if (!el || !el.src) { setMessage('Charge d abord un MP3 sur la platine ' + id + ' pour la boucle.'); return; } if (loops[id].beats === beats) { setLoops((l) => ({ ...l, [id]: { beats: 0, start: 0, end: 0 } })); setMessage('Boucle platine ' + id + ' enlevée.'); return; } const start = el.currentTime; const end = start + beats * 60 / decks[id].bpm; setLoops((l) => ({ ...l, [id]: { beats, start, end } })); setMessage('Boucle ' + beats + ' temps platine ' + id + ' à ' + decks[id].bpm.toFixed(1) + ' BPM. Rappuie sur ' + beats + ' pour l enlever.'); };
   const scratchStart = (id: DeckId, e: React.PointerEvent<HTMLDivElement>) => {
     ensureAudio(); const el = audioRefs.current[id]; if (!el || !el.src) return;
     const r = e.currentTarget.getBoundingClientRect(); const angle = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
@@ -147,10 +148,8 @@ export default function Mixer() {
         <p style={{ color: '#94a3b8', fontSize: 12 }}>VOLUME {d.volume} %</p><input type="range" min={0} max={100} value={d.volume} style={{ width: '100%', accentColor: color }} onChange={(e) => changeVolume(id, Number(e.target.value))} />
                 <p style={{ color: '#94a3b8', fontSize: 12 }}>PITCH {d.pitch.toFixed(1)} % · {d.bpm.toFixed(1)} BPM · plage ±{d.range}</p><input type="range" min={-d.range} max={d.range} step={d.range === 100 ? 0.5 : 0.1} value={d.pitch} style={{ width: '100%', accentColor: color }} onChange={(e) => changePitch(id, Number(e.target.value))} /><div style={{ display: 'flex', gap: 8, margin: '6px 0 10px' }}>{[8, 10, 20, 100].map((r) => (<button key={r} onClick={() => { setDeck(id, { range: r }); if (Math.abs(d.pitch) > r) changePitch(id, Math.sign(d.pitch) * r); }} style={{ flex: 1, padding: 10, borderRadius: 10, border: 0, fontWeight: 900, background: d.range === r ? color : '#263449', color: d.range === r ? '#000' : '#fff' }}>{r}</button>))}</div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><button onClick={() => changeBpm(id, -1)} style={{ flex: 1, padding: 10, borderRadius: 10 }}>BPM -</button><button onClick={() => changeBpm(id, 1)} style={{ flex: 1, padding: 10, borderRadius: 10 }}>BPM +</button></div>
-        {(['AIGUS', 'MÉDIUMS', 'BASSES'] as const).map((label, i) => (<div key={label}><p style={{ color: '#94a3b8', fontSize: 12, margin: '10px 0 2px' }}>{label}</p><input type="range" min={-15} max={15} value={[d.high, d.mid, d.low][i]} style={{ width: '100%', accentColor: '#e5e7eb' }} onChange={(e) => changeEq(id, [2, 1, 0][i], Number(e.target.value))} /></div>))}
-        <audio ref={(el) => { audioRefs.current[id] = el; }} preload="auto" onTimeUpdate={(e) => { const el = e.currentTarget; if (el.duration) setDeck(id, { progress: (el.currentTime / el.duration) * 100 }); }} onEnded={() => setDeck(id, { playing: false })} />
-      </section>
-    );
+        {(['AIGUS', 'MÉDIUMS', 'BASSES'] as const).map((label, i) => (<div key={label}><p style={{ color: '#94a3b8', fontSize: 12, margin: '10px 0 2px' }}>{label}</p><input type="range" min={-15} max={15} value={[d.high, d.mid, d.low][i]} style={{ width: '100%', accentColor: '#e5e7eb' }} onChange={(e) => changeEq(id, [2, 1, 0][i], Number(e.target.value))} /></div>))}        <audio ref={(el) => { audioRefs.current[id] = el; }} preload="auto" onTimeUpdate={(e) => { const el = e.currentTarget; if (el.duration) setDeck(id, { progress: (el.currentTime / el.duration) * 100 }); }} onEnded={() => setDeck(id, { playing: false })} />
+         <audio ref={(el) => { audioRefs.current[id] = el; }} preload="auto" onTimeUpdate={(e) => { const el = e.currentTarget; const loop = loops[id]; if (loop.beats && el.currentTime >= loop.end) el.currentTime = loop.start; if (el.duration) setDeck(id, { progress: (el.currentTime / el.duration) * 100 }); }} onEnded={() => setDeck(id, { playing: false })} />S   );
   };
 
   return (
