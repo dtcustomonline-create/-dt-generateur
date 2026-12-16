@@ -201,3 +201,32 @@ input[type="range"]{accent-color:#ffd400}
     width: 54vw !important;
   }
 }
+/* DT - Mobile apercu remonte, boutons petits dans le defilement */
+@media (max-width: 768px) {
+  .studio-preview-col {
+    top: 82px !important;
+    width: 40vw !important;
+    max-width: 40vw !important;
+  }
+  .studio-preview-col canvas {
+    max-height: 40vh !important;
+  }
+  .dt-tabs {
+    position: static !important;
+    width: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    padding: 6px !important;
+    background: none !important;
+  }
+  .dt-tabs button {
+    flex: 1 1 42% !important;
+    min-height: 36px !important;
+    padding: 6px 8px !important;
+    font-size: 13px !important;
+  }
+  body {
+    padding-bottom: 10px !important;
+  }
+}
