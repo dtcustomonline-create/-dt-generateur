@@ -18,6 +18,7 @@ export default function Mixer() {
   const [message, setMessage] = useState('Charge un MP3 sur chaque platine pour commencer.');
   const audioRefs = useRef<Record<DeckId, HTMLAudioElement | null>>({ A: null, B: null });
   const ctxRef = useRef<AudioContext | null>(null);
+  
   const masterRef = useRef<GainNode | null>(null);
   const recDestRef = useRef<MediaStreamAudioDestinationNode | null>(null);
   const deckGainRef = useRef<Partial<Record<DeckId, GainNode>>>({});
