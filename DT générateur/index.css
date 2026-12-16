@@ -141,3 +141,26 @@ input[type="range"]{accent-color:#ffd400}
     max-width: 100% !important;
   }
 }
+/* DT - Menu mobile colle en bas */
+@media (max-width: 768px) {
+  .dt-tabs {
+    position: fixed !important;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 50;
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgba(10,10,15,.94) !important;
+  }
+  .dt-tabs button {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  body {
+    padding-bottom: 90px;
+  }
+}
