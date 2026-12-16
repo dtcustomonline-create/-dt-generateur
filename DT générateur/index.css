@@ -164,3 +164,40 @@ input[type="range"]{accent-color:#ffd400}
     padding-bottom: 90px;
   }
 }
+/* DT - Mobile apercu a droite stable, menu a gauche */
+@media (max-width: 768px) {
+  .studio-preview-col {
+    position: fixed !important;
+    right: 6px;
+    top: 150px;
+    width: 42vw !important;
+    max-width: 42vw !important;
+    z-index: 40;
+  }
+  .preview-frame {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .preview-card {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .studio-preview-col canvas {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 52vh !important;
+  }
+  .page-content {
+    padding-right: 44vw !important;
+  }
+  .dt-tabs {
+    left: 6px !important;
+    right: auto !important;
+    width: 54vw !important;
+  }
+}
